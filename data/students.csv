@@ -1,0 +1,7 @@
+id,first_name,last_name,birth_date,year,skills,dart_grade,flutter_grade
+S01,Олена,Лис,2006-08-12,2,Dart|Git,90,95
+S02,Артем,Коваль,2007-03-20,1,Dart|SQL,74,
+S03,Ірина,Мельник,2005-11-11,3,Flutter|Git,98,97
+S04,Максим,Ткач,2006-05-04,2,Git|REST,60,72
+S05,Дарина,Савчук,2007-12-06,1,Dart|REST,58,
+S06,Данило,Кравець,2005-09-23,3,Flutter|SQL,84,88
