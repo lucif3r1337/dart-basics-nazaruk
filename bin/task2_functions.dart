@@ -13,10 +13,12 @@ void main(List<String> args) {
   final triple = makeMultiplier(3);
   final transformed = applyToAll([1, 2, 3, 4], (value) => twice(value))
       .where((value) => value > 4);
-  print('map + where + fold: ${transformed.fold(0, (sum, value) => sum + value)}');
+  print(
+      'map + where + fold: ${transformed.fold(0, (sum, value) => sum + value)}');
   print('Незалежні замикання: ${twice(5)} і ${triple(5)}');
 
-  final input = args.isEmpty ? 'Dart, Flutter і Dart. П’ять завдань!' : args.join(' ');
+  final input =
+      args.isEmpty ? 'Dart, Flutter і Dart. П’ять завдань!' : args.join(' ');
   final result = TextAnalyzer.analyze(input);
   print('Текст: $input');
   print('Символів (Unicode): ${result.characters}, слів: ${result.words}');

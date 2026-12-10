@@ -15,21 +15,24 @@ class University {
   List<Course> get courses => List.unmodifiable(_courses.values);
 
   void addStudent(Student student) {
-    if (_students.containsKey(student.id)) throw StateError('Дублікат студента.');
+    if (_students.containsKey(student.id))
+      throw StateError('Дублікат студента.');
     _students[student.id] = student;
   }
 
   Student? findStudentById(String id) => _students[id];
 
   void updateStudent(Student updated) {
-    if (!_students.containsKey(updated.id)) throw StateError('Студента не знайдено.');
+    if (!_students.containsKey(updated.id))
+      throw StateError('Студента не знайдено.');
     _students[updated.id] = updated;
   }
 
   bool removeStudent(String id) => _students.remove(id) != null;
 
   void addProfessor(Professor professor) {
-    if (_professors.containsKey(professor.id)) throw StateError('Дублікат викладача.');
+    if (_professors.containsKey(professor.id))
+      throw StateError('Дублікат викладача.');
     _professors[professor.id] = professor;
   }
 
@@ -47,23 +50,30 @@ class University {
   void enroll(String studentId, String courseId) {
     final student = _students[studentId];
     final course = _courses[courseId];
-    if (student == null || course == null) throw StateError('Курс або студента не знайдено.');
-    if (!course.canStudentEnroll(student)) throw StateError('Не виконано передумови курсу.');
+    if (student == null || course == null)
+      throw StateError('Курс або студента не знайдено.');
+    if (!course.canStudentEnroll(student))
+      throw StateError('Не виконано передумови курсу.');
     student.enrollInCourse(courseId);
   }
 
-  List<Student> getStudentsByCourse(String courseId) =>
-      students.where((student) => student.enrolledCourses.contains(courseId)).toList();
+  List<Student> getStudentsByCourse(String courseId) => students
+      .where((student) => student.enrolledCourses.contains(courseId))
+      .toList();
 
   List<Course> getAvailableCoursesForStudent(String studentId) {
     final student = _students[studentId];
     if (student == null) throw StateError('Студента не знайдено.');
     final enrolled = student.enrolledCourses.toSet();
-    return courses.where((course) => !enrolled.contains(course.id) && course.canStudentEnroll(student)).toList();
+    return courses
+        .where((course) =>
+            !enrolled.contains(course.id) && course.canStudentEnroll(student))
+        .toList();
   }
 
   Map<String, Object> generateStatistics() {
-    final graded = students.where((student) => student.grades.isNotEmpty).toList();
+    final graded =
+        students.where((student) => student.grades.isNotEmpty).toList();
     final total = graded.fold<double>(0, (sum, student) => sum + student.gpa);
     return {
       'students': _students.length,

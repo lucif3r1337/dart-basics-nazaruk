@@ -4,7 +4,8 @@ import 'package:dart_basics_nazaruk/utils/calculator.dart';
 void main(List<String> args) {
   if (args.isNotEmpty) {
     try {
-      if (args.length != 3) throw FormatException('Формат: число оператор число');
+      if (args.length != 3)
+        throw FormatException('Формат: число оператор число');
       final result = const Calculator().calculate(
         double.parse(args[0].replaceAll(',', '.')),
         args[1],
@@ -35,7 +36,8 @@ void demonstrateNumbers() {
   const double price = 4.75;
   final num total = count * price;
   print('Числа: $count × $price = $total');
-  print('Перетворення: ${int.parse('42')}, ${price.toInt()}, ${count.toDouble()}');
+  print(
+      'Перетворення: ${int.parse('42')}, ${price.toInt()}, ${count.toDouble()}');
 }
 
 void demonstrateStrings() {
@@ -60,8 +62,7 @@ void demonstrateCollections() {
   print('Колекції: $list; $set; ${map.keys.join(', ')}');
 }
 
-void demonstrateNullSafety() {
-  String? note;
+void demonstrateNullSafety([String? note]) {
   final length = note?.length ?? 0;
   note ??= 'Без примітки';
   late final String title;

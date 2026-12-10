@@ -8,7 +8,8 @@ import 'package:dart_basics_nazaruk/utils/student_files.dart';
 
 Future<void> main(List<String> args) async {
   try {
-    final students = await loadStudentsFromFile(args.isEmpty ? 'data/students.json' : args.first);
+    final students = await loadStudentsFromFile(
+        args.isEmpty ? 'data/students.json' : args.first);
     await demonstrateFutures(students);
     await demonstrateStreams(students);
     await demonstrateFileOperations(students);
@@ -18,7 +19,8 @@ Future<void> main(List<String> args) async {
   }
 }
 
-Future<String> fetchStudentData(String studentId, List<Student> students) async {
+Future<String> fetchStudentData(
+    String studentId, List<Student> students) async {
   await Future<void>.delayed(const Duration(milliseconds: 160));
   for (final student in students) {
     if (student.id == studentId) return jsonEncode(student.toJson());
@@ -54,7 +56,8 @@ Future<void> demonstrateFutures(List<Student> students) async {
     print('Перехоплено помилку: ${error.message}');
   }
   try {
-    await fetchStudentData('S01', students).timeout(const Duration(milliseconds: 15));
+    await fetchStudentData('S01', students)
+        .timeout(const Duration(milliseconds: 15));
   } on TimeoutException {
     print('Перехоплено тайм-аут симуляції API.');
   }
@@ -64,10 +67,12 @@ Future<void> demonstrateStreams(List<Student> students) async {
   final completed = Completer<void>();
   studentStream(students)
       .where((student) => student.gpa >= 80)
-      .map((student) => '${student.fullName}: ${student.gpa.toStringAsFixed(1)}')
+      .map(
+          (student) => '${student.fullName}: ${student.gpa.toStringAsFixed(1)}')
       .listen((line) => print('Stream: $line'),
-        onDone: () => completed.complete(),
-        onError: (Object error, StackTrace trace) => completed.completeError(error, trace));
+          onDone: () => completed.complete(),
+          onError: (Object error, StackTrace trace) =>
+              completed.completeError(error, trace));
   await completed.future;
 }
 
@@ -78,7 +83,8 @@ Future<void> demonstrateFileOperations(List<Student> students) async {
   final reloaded = await loadStudentsFromFile(path);
   final averages = DataProcessor.calculateAverageGradesByCourse(reloaded);
   await File('output/async-summary.json').writeAsString(
-    const JsonEncoder.withIndent('  ').convert({'count': reloaded.length, 'averages': averages}),
+    const JsonEncoder.withIndent('  ')
+        .convert({'count': reloaded.length, 'averages': averages}),
   );
   print('JSON збережено: $path; перевірено записів: ${reloaded.length}.');
   print('Середні оцінки: $averages');

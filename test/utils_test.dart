@@ -35,18 +35,22 @@ void main() {
     expect(parsed.single.id, '001');
     expect(parsed.single.firstName, 'Олена, тест');
     expect(parsed.single.grades, {'DART': 90});
-    expect(() => parseStudentCsv('$studentHeader\n$line\n$line'), throwsFormatException);
+    expect(() => parseStudentCsv('$studentHeader\n$line\n$line'),
+        throwsFormatException);
     expect(() => parseStudentCsv('bad,data'), throwsFormatException);
   });
   test('grouping, averages and deterministic ranking', () {
-    final students = parseStudentCsv(File('data/students.csv').readAsStringSync());
+    final students =
+        parseStudentCsv(File('data/students.csv').readAsStringSync());
     expect(students, hasLength(6));
     expect(DataProcessor.findCommonCourses(students), {'DART'});
     expect(DataProcessor.findCommonCourses([]), isEmpty);
     expect(DataProcessor.groupStudentsByYear(students)['2'], hasLength(2));
-    expect(DataProcessor.getUniqueSkills(students), containsAll(['Git', 'SQL', 'Dart']));
+    expect(DataProcessor.getUniqueSkills(students),
+        containsAll(['Git', 'SQL', 'Dart']));
     expect(DataProcessor.sortStudentsByGPA(students).first['id'], 'S03');
-    expect(DataProcessor.calculateAverageGradesByCourse(students)['DART'], closeTo(77.3333, .001));
+    expect(DataProcessor.calculateAverageGradesByCourse(students)['DART'],
+        closeTo(77.3333, .001));
     expect(DataProcessor.filterEvenNumbers([1, 2, 4, 5]), [2, 4]);
   });
   test('async I/O round-trip and malformed JSON', () async {
@@ -56,7 +60,8 @@ void main() {
     final path = '${temp.path}/nested/result.json';
     await saveStudentsToFile(original, path);
     final actual = await loadStudentsFromFile(path);
-    expect(actual.map((student) => student.toJson()), original.map((student) => student.toJson()));
+    expect(actual.map((student) => student.toJson()),
+        original.map((student) => student.toJson()));
     await File(path).writeAsString('{}');
     await expectLater(loadStudentsFromFile(path), throwsFormatException);
   });

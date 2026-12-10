@@ -11,27 +11,33 @@ class DataProcessor {
 
   static List<Map<String, Object>> sortStudentsByGPA(List<Student> students) {
     final sorted = [...students]..sort((a, b) {
-      final byGpa = b.gpa.compareTo(a.gpa);
-      return byGpa == 0 ? a.id.compareTo(b.id) : byGpa;
-    });
-    return sorted.map((student) => <String, Object>{
-      'id': student.id, 'name': student.fullName, 'gpa': student.gpa,
-    }).toList();
+        final byGpa = b.gpa.compareTo(a.gpa);
+        return byGpa == 0 ? a.id.compareTo(b.id) : byGpa;
+      });
+    return sorted
+        .map((student) => <String, Object>{
+              'id': student.id,
+              'name': student.fullName,
+              'gpa': student.gpa,
+            })
+        .toList();
   }
 
   static Set<String> getUniqueSkills(List<Student> students) => {
-    for (final student in students) ...student.skills,
-  };
+        for (final student in students) ...student.skills,
+      };
 
   static Set<String> findCommonCourses(List<Student> students) {
     if (students.isEmpty) return {};
     return students.skip(1).fold(
-      students.first.enrolledCourses.toSet(),
-      (common, student) => common.intersection(student.enrolledCourses.toSet()),
-    );
+          students.first.enrolledCourses.toSet(),
+          (common, student) =>
+              common.intersection(student.enrolledCourses.toSet()),
+        );
   }
 
-  static Map<String, List<Student>> groupStudentsByYear(List<Student> students) {
+  static Map<String, List<Student>> groupStudentsByYear(
+      List<Student> students) {
     final groups = <String, List<Student>>{};
     for (final student in students) {
       (groups['${student.studyYear}'] ??= []).add(student);
@@ -39,7 +45,8 @@ class DataProcessor {
     return groups;
   }
 
-  static Map<String, double> calculateAverageGradesByCourse(List<Student> students) {
+  static Map<String, double> calculateAverageGradesByCourse(
+      List<Student> students) {
     final totals = <String, ({double sum, int count})>{};
     for (final student in students) {
       for (final grade in student.grades.entries) {
@@ -47,7 +54,8 @@ class DataProcessor {
         totals[grade.key] = (sum: old.sum + grade.value, count: old.count + 1);
       }
     }
-    return totals.map((course, value) => MapEntry(course, value.sum / value.count));
+    return totals
+        .map((course, value) => MapEntry(course, value.sum / value.count));
   }
 
   static List<Map<String, Object>> generateReport(University university) {

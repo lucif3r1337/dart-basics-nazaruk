@@ -15,8 +15,8 @@ class Student extends Person {
     Iterable<String> enrolledCourses = const [],
     Map<String, double> grades = const {},
     Iterable<String> skills = const [],
-  }) : _courses = enrolledCourses.toSet(),
-       _skills = skills.toSet() {
+  })  : _courses = enrolledCourses.toSet(),
+        _skills = skills.toSet() {
     if (studyYear < 1) throw ArgumentError.value(studyYear, 'studyYear');
     grades.forEach(addGrade);
   }
@@ -37,36 +37,40 @@ class Student extends Person {
   }
 
   void addGrade(String courseId, double grade) {
-    if (!_courses.contains(courseId)) throw StateError('Спершу запишіться на курс.');
+    if (!_courses.contains(courseId))
+      throw StateError('Спершу запишіться на курс.');
     if (!grade.isFinite || grade < 0 || grade > 100) {
       throw RangeError.range(grade, 0, 100, 'grade');
     }
     _grades[courseId] = grade;
   }
 
-  List<String> getPassedCourses() =>
-      _grades.entries.where((row) => row.value >= 60).map((row) => row.key).toList();
+  List<String> getPassedCourses() => _grades.entries
+      .where((row) => row.value >= 60)
+      .map((row) => row.key)
+      .toList();
 
   Map<String, Object> toJson() => {
-    'id': id,
-    'firstName': firstName,
-    'lastName': lastName,
-    'birthDate': birthDate.toIso8601String(),
-    'studyYear': studyYear,
-    'enrolledCourses': enrolledCourses,
-    'grades': grades,
-    'skills': skills.toList(),
-  };
+        'id': id,
+        'firstName': firstName,
+        'lastName': lastName,
+        'birthDate': birthDate.toIso8601String(),
+        'studyYear': studyYear,
+        'enrolledCourses': enrolledCourses,
+        'grades': grades,
+        'skills': skills.toList(),
+      };
 
   factory Student.fromJson(Map<String, Object?> json) => Student(
-    id: json['id'] as String,
-    firstName: json['firstName'] as String,
-    lastName: json['lastName'] as String,
-    birthDate: DateTime.parse(json['birthDate'] as String),
-    studyYear: (json['studyYear'] as int?) ?? 1,
-    enrolledCourses: (json['enrolledCourses'] as List<Object?>? ?? const []).cast<String>(),
-    grades: (json['grades'] as Map<String, Object?>? ?? const {})
-        .map((key, value) => MapEntry(key, (value as num).toDouble())),
-    skills: (json['skills'] as List<Object?>? ?? const []).cast<String>(),
-  );
+        id: json['id'] as String,
+        firstName: json['firstName'] as String,
+        lastName: json['lastName'] as String,
+        birthDate: DateTime.parse(json['birthDate'] as String),
+        studyYear: (json['studyYear'] as int?) ?? 1,
+        enrolledCourses: (json['enrolledCourses'] as List<Object?>? ?? const [])
+            .cast<String>(),
+        grades: (json['grades'] as Map<String, Object?>? ?? const {})
+            .map((key, value) => MapEntry(key, (value as num).toDouble())),
+        skills: (json['skills'] as List<Object?>? ?? const []).cast<String>(),
+      );
 }

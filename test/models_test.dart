@@ -7,8 +7,12 @@ import 'package:dart_basics_nazaruk/models/university.dart';
 import 'package:test/test.dart';
 
 Student student({int year = 1}) => Student(
-  id: 'S1', firstName: 'Ім’я', lastName: 'Тест', birthDate: DateTime(2006, 12, 20), studyYear: year,
-);
+      id: 'S1',
+      firstName: 'Ім’я',
+      lastName: 'Тест',
+      birthDate: DateTime(2006, 12, 20),
+      studyYear: year,
+    );
 
 void main() {
   test('birthday adjusts age correctly', () {
@@ -29,8 +33,11 @@ void main() {
     expect(() => person.grades['DART'] = 100, throwsUnsupportedError);
   });
   test('student supports JSON round-trip', () {
-    final person = student(year: 2)..enrollInCourse('DART')..addGrade('DART', 87);
-    final decoded = jsonDecode(jsonEncode(person.toJson())) as Map<String, Object?>;
+    final person = student(year: 2)
+      ..enrollInCourse('DART')
+      ..addGrade('DART', 87);
+    final decoded =
+        jsonDecode(jsonEncode(person.toJson())) as Map<String, Object?>;
     expect(Student.fromJson(decoded).toJson(), person.toJson());
   });
   test('university CRUD and prerequisites', () {
@@ -38,11 +45,26 @@ void main() {
     final person = student();
     uni.addStudent(person);
     expect(() => uni.addStudent(person), throwsStateError);
-    uni.addProfessor(Professor(id: 'P1', firstName: 'П', lastName: 'Тест',
-        birthDate: DateTime(1990), department: 'ІТ', salary: 1));
-    uni.addCourse(Course(id: 'DART', name: 'Dart', description: '', credits: 4, instructor: 'P1'));
-    uni.addCourse(Course(id: 'UI', name: 'UI', description: '', credits: 4,
-      instructor: 'P1', prerequisites: ['DART']));
+    uni.addProfessor(Professor(
+        id: 'P1',
+        firstName: 'П',
+        lastName: 'Тест',
+        birthDate: DateTime(1990),
+        department: 'ІТ',
+        salary: 1));
+    uni.addCourse(Course(
+        id: 'DART',
+        name: 'Dart',
+        description: '',
+        credits: 4,
+        instructor: 'P1'));
+    uni.addCourse(Course(
+        id: 'UI',
+        name: 'UI',
+        description: '',
+        credits: 4,
+        instructor: 'P1',
+        prerequisites: ['DART']));
     expect(uni.professors.single.teaches('UI'), isTrue);
     expect(() => uni.enroll('S1', 'UI'), throwsStateError);
     uni.enroll('S1', 'DART');

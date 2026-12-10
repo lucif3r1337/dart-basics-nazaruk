@@ -11,7 +11,8 @@ class TextAnalysis {
 }
 
 class TextAnalyzer {
-  static final _word = RegExp(r"[\p{L}\p{N}]+(?:['’ʼ][\p{L}\p{N}]+)*", unicode: true);
+  static final _word =
+      RegExp(r"[\p{L}\p{N}]+(?:['’ʼ][\p{L}\p{N}]+)*", unicode: true);
 
   static TextAnalysis analyze(String text) {
     final frequencies = <String, int>{};

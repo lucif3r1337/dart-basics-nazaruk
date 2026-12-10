@@ -4,9 +4,11 @@ import '../models/student.dart';
 
 Future<List<Student>> loadStudentsFromFile(String filename) async {
   final data = jsonDecode(await File(filename).readAsString());
-  if (data is! List<Object?>) throw const FormatException('Очікується масив студентів.');
+  if (data is! List<Object?>)
+    throw const FormatException('Очікується масив студентів.');
   return data.map((entry) {
-    if (entry is! Map<String, Object?>) throw const FormatException('Очікується JSON-об’єкт студента.');
+    if (entry is! Map<String, Object?>)
+      throw const FormatException('Очікується JSON-об’єкт студента.');
     return Student.fromJson(entry);
   }).toList();
 }
