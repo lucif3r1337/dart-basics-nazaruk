@@ -71,6 +71,6 @@ dart run tool/benchmark.dart
 - [Тести](docs/results/tests.txt) — 9 пройдено. [Аналізатор](docs/results/analyze.txt) — без зауважень.
 - Усі п’ять програм виконано і скомпільовано в Dart Kernel за допомогою `dart compile kernel`.
 - [Покриття рядків](docs/results/coverage.md) та [LCOV](docs/results/lcov.info).
-- [Консольні знімки](docs/results/screens/) — зображення реального збереженого виводу. Повні текстові журнали доступні в [docs/results](docs/results/).
+- [Скриншоти PowerShell для завдань 1–5](docs/results/terminal/). Повні текстові журнали доступні в [docs/results](docs/results/).
 - [JSON-звіт](docs/results/analysis.json) · [Графік оцінок SVG](docs/results/course-averages.svg) · [Асинхронне зведення](docs/results/async-summary.json) · [Бенчмарк](docs/results/benchmark.txt).
 
