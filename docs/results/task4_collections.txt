@@ -1,0 +1,90 @@
+List → парні: [4, 8]
+map / fold / reduce: [1, 9, 16, 64] / 16 / 8
+Set union: {Git, Dart, SQL}
+Set intersection: {Git}
+Групи: 2, 1, 3
+Час формування звіту: 15806 мкс
+{
+  "statistics": {
+    "students": 6,
+    "professors": 0,
+    "courses": 0,
+    "gradedStudents": 6,
+    "averageGpa": 79.0
+  },
+  "skills": [
+    "Dart",
+    "Flutter",
+    "Git",
+    "REST",
+    "SQL"
+  ],
+  "commonCourses": [
+    "DART"
+  ],
+  "averageGradesByCourse": {
+    "DART": 77.33333333333333,
+    "FLUTTER": 88.0
+  },
+  "groupsByYear": [
+    {
+      "year": "2",
+      "students": 2,
+      "ranking": [
+        {
+          "id": "S01",
+          "name": "Олена Лис",
+          "gpa": 92.5
+        },
+        {
+          "id": "S04",
+          "name": "Максим Ткач",
+          "gpa": 66.0
+        }
+      ],
+      "courseAverages": {
+        "DART": 75.0,
+        "FLUTTER": 83.5
+      }
+    },
+    {
+      "year": "1",
+      "students": 2,
+      "ranking": [
+        {
+          "id": "S02",
+          "name": "Артем Коваль",
+          "gpa": 74.0
+        },
+        {
+          "id": "S05",
+          "name": "Дарина Савчук",
+          "gpa": 58.0
+        }
+      ],
+      "courseAverages": {
+        "DART": 66.0
+      }
+    },
+    {
+      "year": "3",
+      "students": 2,
+      "ranking": [
+        {
+          "id": "S03",
+          "name": "Ірина Мельник",
+          "gpa": 97.5
+        },
+        {
+          "id": "S06",
+          "name": "Данило Кравець",
+          "gpa": 86.0
+        }
+      ],
+      "courseAverages": {
+        "DART": 91.0,
+        "FLUTTER": 92.5
+      }
+    }
+  ]
+}

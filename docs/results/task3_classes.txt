@@ -1,0 +1,11 @@
+Навчальний університет
+Викладач: Ірина Мельник, 41 р.
+Студент: Олена Лис, 20 р.
+Відмова в записі: Не виконано передумови курсу.
+Доступні після Dart: [FLUTTER · Flutter (5 кредитів)]
+Пошук і оновлення: 3 курс
+Записані на Flutter: [Студент Олена Лис (S1)]
+Викладач веде: [DART, FLUTTER]
+Статистика: {"students":1,"professors":1,"courses":2,"gradedStudents":1,"averageGpa":92.0}
+JSON: {"id":"S1","firstName":"Олена","lastName":"Лис","birthDate":"2006-08-12T00:00:00.000","studyYear":2,"enrolledCourses":["DART","FLUTTER"],"grades":{"DART":90.0,"FLUTTER":94.0},"skills":[]}
+Видалено студента: true

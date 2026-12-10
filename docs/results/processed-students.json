@@ -1,0 +1,57 @@
+[
+  {
+    "id": "S03",
+    "firstName": "Ірина",
+    "lastName": "Мельник",
+    "birthDate": "2005-11-11T00:00:00.000",
+    "studyYear": 3,
+    "enrolledCourses": [
+      "DART",
+      "FLUTTER"
+    ],
+    "grades": {
+      "DART": 98.0,
+      "FLUTTER": 97.0
+    },
+    "skills": [
+      "Flutter",
+      "Git"
+    ]
+  },
+  {
+    "id": "S01",
+    "firstName": "Олена",
+    "lastName": "Лис",
+    "birthDate": "2006-08-12T00:00:00.000",
+    "studyYear": 2,
+    "enrolledCourses": [
+      "DART",
+      "FLUTTER"
+    ],
+    "grades": {
+      "DART": 90.0,
+      "FLUTTER": 95.0
+    },
+    "skills": [
+      "Dart",
+      "Git"
+    ]
+  },
+  {
+    "id": "S02",
+    "firstName": "Артем",
+    "lastName": "Коваль",
+    "birthDate": "2007-03-20T00:00:00.000",
+    "studyYear": 1,
+    "enrolledCourses": [
+      "DART"
+    ],
+    "grades": {
+      "DART": 74.0
+    },
+    "skills": [
+      "Dart",
+      "SQL"
+    ]
+  }
+]

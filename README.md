@@ -66,4 +66,11 @@ dart run tool/benchmark.dart
 
 Звіти після запуску створюються в `output/`. Збережені демонстраційні результати доступні в [docs](docs/). Порівняння Future.wait стосується симульованих I/O-запитів, а не прискорення CPU-обчислень. Бенчмарк агрегації та сортування наводить медіану 11 запусків. Абсолютні значення залежать від комп’ютера.
 
-Історія Git зберігається локально. Зовнішній репозиторій для цієї копії не налаштовано.
+### Фактичні результати
+
+- [Тести](docs/results/tests.txt) — 9 пройдено. [Аналізатор](docs/results/analyze.txt) — без зауважень.
+- Усі п’ять програм виконано і скомпільовано в Dart Kernel за допомогою `dart compile kernel`.
+- [Покриття рядків](docs/results/coverage.md) та [LCOV](docs/results/lcov.info).
+- [Консольні знімки](docs/results/screens/) — зображення реального збереженого виводу. Повні текстові журнали доступні в [docs/results](docs/results/).
+- [JSON-звіт](docs/results/analysis.json) · [Графік оцінок SVG](docs/results/course-averages.svg) · [Асинхронне зведення](docs/results/async-summary.json) · [Бенчмарк](docs/results/benchmark.txt).
+
