@@ -1,0 +1,7 @@
+.dart_tool/
+build/
+coverage/raw/
+*.exe
+output/
+.idea/
+.vscode/
